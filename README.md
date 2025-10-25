@@ -44,6 +44,35 @@ To write an assembly language program in 8051 to generate a 250 ms delay using T
 
 15. End program.
 
+# PROGRAM
+```
+ORG 0000H
+MAIN:
+MOV PO,#00H
+
+AGAIN:
+CPL P0.5
+ACALL DELAY_250MS
+SJMP AGAIN
+
+DELAY_250MS:
+MOV R2,#05H
+
+DELAY_50MS:
+MOV TMOD,#10H
+MOV TH1,#03CH
+MOV TL1,#0B0H
+SETB TR1
+
+LOOP:
+JNB TF1,LOOP
+CLR TF1
+CLR TR1
+
+DJNZ R2,DELAY_50MS
+RET
+END
+```
 
 # OUTPUT
 
